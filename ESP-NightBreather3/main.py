@@ -9,9 +9,8 @@ wake_func = None
 DEBUG = False          # Set to True to prevent deep sleep during testing
 LDR_PIN_NUM = 4        # Must be GPIO 0-5 on ESP32-C3
 
-HOUR = 60 * 60
-ZSLEEP_MS = int(round(0.1 * HOUR * 1000))   # Milliseconds to SLEEP (6 mins)
-ZBLINK_SEC = int(round(0.5 * HOUR))         # Seconds to BLINK (30 mins)
+ZSLEEP_MS = 5500       # Milliseconds to SLEEP
+ZBLINK_SEC = 5         # Seconds to BLINK
 
 light_counter = 0
 dark_start_time = None
