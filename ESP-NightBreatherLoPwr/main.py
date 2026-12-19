@@ -14,6 +14,7 @@ HOURS_SLEEP = 0.1
 HOURS_BLINK = 0.5
 
 HOUR = 60 * 60 # seconds in an hour
+ZSLEEP = int(HOURS_SLEEP * HOUR * 1000)
 
 times = 0
 sec_faded = 0
@@ -22,7 +23,7 @@ go_dark()
 def deepsleep():
     go_dark()
     if not DEBUG:
-        machine.deepsleep(HOURS_SLEEP * HOUR * 1000) # ms of the hours  
+        machine.deepsleep(ZSLEEP) # ms of the hours  
 
 while True:
     if not can_see_light():
@@ -34,7 +35,7 @@ while True:
         times = 0
         fade()
     else:
-        time_faded = 0
+        sec_faded = 0
         time.sleep(1)
         times += 1
         if times > 60:
