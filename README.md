@@ -1,6 +1,8 @@
 # 3DGK-NightBreather
 Circuit, Code, &amp; 3D Prints ... [here's ours](https://youtu.be/LrGBiATdNQg).
 
+![Crumb Testing](./_images/Build01.png)
+
 # ESP-NightBreatherLoPwr
 
 A low-power MicroPython project for the **ESP32-C** series (such as ESP32-C3 or ESP32-C6) that creates a breathing LED nightlight. It uses a photoresistor (LDR) module to detect ambient light, fades an LED only when dark, and enters deep sleep during daytime or after a set runtime to save battery power.
