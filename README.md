@@ -1,6 +1,8 @@
 # 3DGK-NightBreather
 [Circuit](https://youtu.be/LrGBiATdNQg), [Code](https://github.com/TotalPythoneering/3DGK-NightBreather/blob/main/ESP-NightBreatherLoPwr/LightSenst2.py), &amp; [3D Prints](https://www.thingiverse.com/make:1272514).
 
+You can [learn Micro Python here](https://www.manning.com/livevideo/python-1000-micropython-for-everyone).
+
 ![Crumb Testing](./_images/Build01.png)
 
 # ESP-NightBreatherLoPwr
