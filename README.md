@@ -17,11 +17,11 @@ You can [learn MicroPython here](https://www.manning.com/livevideo/python-1000-m
 
 ![Crumb Testing](./_images/Build01.png)
 
-# ESP-NightBreather
+# ESP-NightBreather1
 
 The one to use when you've created a "dead bug" circuit. Mine was a common photo-resistor + 10K limiter.
 
-# ESP-NightBreatherLoPwr
+# ESP-NightBreather2
 
 Using just about any common 3 or 4 wire LDR Module; dual configs the LDR's pin for wake-on light. 
 
@@ -29,8 +29,7 @@ A low-power MicroPython project for the **ESP32-C** series (such as ESP32-C3 or 
 
 # ESP-NightBreather3
 
-Using that D0 pin on just about any common 4 wire LDR Module (shown above.)
-
+Re-using that LDR's pin to WAKE the microprocessor, once again using just about any common 3 / 4 wire LDR Module.
 
 ## Wiring Diagram
 
