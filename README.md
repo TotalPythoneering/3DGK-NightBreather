@@ -61,7 +61,15 @@ A low-power MicroPython project for the **ESP32-C** series (such as ESP32-C3 or 
 
 # 🤖ESP-NightBreather3
 
-Dual configs that LDR's pin for "wake-on light" 'Ops. Once again using just about any common 3 / 4 wire LDR Module this base re-uses that LDR's pin to now WAKE the microprocessor, as well.
+This project dual manages that LDR's pin for "wake-on darkness" 'Ops. Once again using just about any common 3 / 4 wire LDR Module this folder re-uses that LDR's pin to now WAKE the microprocessor, as well.
+
+# 💥Caveats
+
+* **Different sleep on classic ESP32s** On chips like the original ESP32, S2, and S3, calling ```wake_on_gpio()``` will configure a pin to wake from ```machine.lightsleep()```, not ```machine.deepsleep()```. Those chips require EXT0 or EXT1 hardware to wake from deep sleep.
+
+* **Firmware versions matter** ```wake_on_gpio()``` was added to MicroPython relatively recently (around v1.21–v1.23) to support RISC-V chips like the C3 and to expose light-sleep GPIO wakeups on Xtensa chips. Older firmware builds won't have it at all.
+
+* **Cross-chip pattern** If you are writing code meant to run across different ESP32 variants, check for the attribute dynamically with ```hasattr(esp32, "wake_on_ext1")``` vs. ```hasattr(esp32, "wake_on_gpio")```.
 
 ---
 
@@ -117,7 +125,6 @@ Most LDR modules output a lower voltage in bright light and a higher voltage (ap
 * If your specific module outputs *high* voltage in bright light, invert the comparison to `light_value > 1000`.
 
 ## Deployment
-
 1. Flash MicroPython onto your ESP32-C board.
 2. Upload `boot.py`, `Fader2.py`, `LightSenst2.py`, and `main.py` to the root directory of the board (using Thonny, `mpremote`, or `ampy`).
 3. Set `DEBUG = False` in `main.py` once testing is complete so `machine.deepsleep()` engages automatically.
@@ -139,10 +146,10 @@ Using the LDR module's Digital Output (DO) pin lets the ESP32-C3 stay in deep sl
 
 ### Important ESP32-C3 Hardware Note for DO Deep-Sleep Wake
 
-• Use an RTC-capable GPIO (GPIO 0 through GPIO 5): On the ESP32-C3, only GPIO 0–5 can wake the chip from deep sleep (esp32.wake_on_ext0 / esp32.wake_on_ext1). GPIO 4 works great.
+• Use an RTC-capable GPIO (GPIO 0 through GPIO 5): On the ESP32-C3, only GPIO 0–5 can wake the chip from deep sleep (```esp32.wake_on_ext0``` / ```esp32.wake_on_ext1``` / ```esp32.wake_on_gpio```). GPIO 4 works great.
 
 • Keep VCC on 3.3V (no GPIO power switching): Because the LM393 comparator on the LDR module must stay powered during sleep to watch for darkness and trigger DO, wire the module's VCC directly to 3.3V (LDR_POWER_PIN = None). (Tip: If you want extra battery savings, desoldering or covering the module's power LED cuts its idle draw by ~80%.)
 
-• DO Polarity: Standard 4-pin LDR modules output LOW (0) when light is above the potentiometer threshold and HIGH (1) when it gets dark—so waking on esp32.WAKEUP_ANY_HIGH triggers immediately at dusk.
+• DO Polarity: Standard 4-pin LDR modules output LOW (0) when light is above the potentiometer threshold and HIGH (1) when it gets dark so waking on ```esp32.WAKEUP_ANY_HIGH``` triggers immediately at dusk.
 
 
