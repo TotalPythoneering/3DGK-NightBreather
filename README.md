@@ -1,4 +1,9 @@
 # 3DGK-NightBreather
+
+Sharing a fun 'lille ditty we cobbled together in stages. First with a twist (dead bug,) next 'polling' a module to mange power (common LDR,) then with a 'wake on light' feature for a tad more power savings.
+
+The grail, of course, would be to do [a little custom-hardware hacking](https://github.com/TotalPythoneering/3DGK-NightBreather#notes).
+
 ## Hardware Requirements
 
 * **Microcontroller:** ESP32-C board (e.g., ESP32-C3 SuperMini, ESP32-C6 DevKit) running MicroPython
