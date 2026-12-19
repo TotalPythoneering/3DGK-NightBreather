@@ -1,4 +1,4 @@
-# 3DGK-NightBreather
+# 3D Geekery (3DGK): Ye Olde Night Breathers
 
 Sharing a fun 'lille ditty we cobbled together in stages. First with a twist (dead bug,) next 'polling' a module to mange power (common LDR,) then with a 'wake on light' feature for a tad more power savings.
 
