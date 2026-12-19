@@ -1,5 +1,5 @@
 # File: main.py
-# STATUS: IUO / Testing
+# STATUS: Good to go, yet read the 'Caveats Section' in README.md
 
 ''' Mission: Run the fader only when dark.
 (1) Deep sleep indefinitely when light, waking immediately via D0 when dark.
@@ -34,12 +34,19 @@ def go_to_sleep(wake_on_dark=True):
     if wake_on_dark:
         # Configure D0 pin to wake the ESP32-C3 when it goes HIGH (1 = Dark)
         ldr_pin = get_ldr_pin(LDR_PIN_NUM)
-        esp32.wake_on_ext1(pins=(ldr_pin,), level=esp32.WAKEUP_ANY_HIGH)
+        # SEE 'Caveats' Section in README.md
+        # esp32.wake_on_ext1(pins=(ldr_pin,), level=esp32.WAKEUP_ANY_HIGH)
+        esp32.wake_on_gpio(pins=(ldr_pin,), level=esp32.WAKEUP_ANY_HIGH)
         # Sleep indefinitely until D0 detects darkness
         machine.deepsleep()
     else:
         # Timed sleep if it stayed dark past HOURS_BLINK
         machine.deepsleep(ZSLEEP_MS)
+
+if DEBUG:
+    # SEE 'Caveats' Section in README.md
+    import sys
+    print(*sys.implementation, sep='\n')
 
 while True:
     if not can_see_light(LDR_PIN_NUM):
