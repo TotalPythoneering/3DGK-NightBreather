@@ -13,6 +13,8 @@ A low-power MicroPython project for the **ESP32-C** series (such as ESP32-C3 or 
 * **Resistor:** 220Ω – 330Ω current-limiting resistor for the LED
 * **Wiring:** Jumper wires / breadboard
 
+![LDR Module](./_images/COTS_LDR_Module.png)
+
 ## Wiring Diagram
 
 ```text
