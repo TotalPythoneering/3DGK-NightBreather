@@ -1,2 +1,84 @@
 # 3DGK-NightBreather
 Circuit, Code, &amp; 3D Prints
+
+# ESP-NightBreatherLoPwr
+
+A low-power MicroPython project for the **ESP32-C** series (such as ESP32-C3 or ESP32-C6) that creates a breathing LED nightlight. It uses a photoresistor (LDR) module to detect ambient light, fades an LED only when dark, and enters deep sleep during daytime or after a set runtime to save battery power.
+
+## Hardware Requirements
+
+* **Microcontroller:** ESP32-C board (e.g., ESP32-C3 SuperMini, ESP32-C6 DevKit) running MicroPython
+* **Light Sensor:** Common 3-pin or 4-pin photoresistor (LDR) module
+* **LED:** Standard 3mm or 5mm LED
+* **Resistor:** 220Ω – 330Ω current-limiting resistor for the LED
+* **Wiring:** Jumper wires / breadboard
+
+## Wiring Diagram
+
+```text
+  Photoresistor Module                ESP32-C (C3 / C6)
+ ┌────────────────────┐              ┌─────────────────┐
+ │                    │              │                 │
+ │   VCC (+) ─────────┼──────────────┼──► 3V3 (3.3V)   │
+ │   GND (-) ─────────┼──────────────┼──► GND          │
+ │   AO / S  ─────────┼──────────────┼──► GPIO 4       │
+ │   DO (Unused)      │              │                 │
+ └────────────────────┘              │                 │
+                                     │    GPIO 3 ──────┼──► [220Ω - 330Ω] ──► LED (+)
+                                     │    GND ─────────┼────────────────────► LED (-)
+                                     └─────────────────┘
+```
+
+### Pin Connections
+
+| Component Pin | ESP32-C Pin | Code Reference & Function |
+| :--- | :--- | :--- |
+| **LDR Module `VCC` (`+`)** | **3V3** | Powers the module safely at 3.3V logic levels. |
+| **LDR Module `GND` (`-`)** | **GND** | Common ground. |
+| **LDR Module `AO` (`S`)** | **GPIO 4** | Analog light reading (`ADC(Pin(4))` in `LightSenst2.py`). |
+| **LDR Module `DO`** | *Disconnected* | Unused (code reads analog voltage rather than digital threshold). |
+| **LED Anode (`+`, longer leg)** | **GPIO 3** *(via resistor)* | PWM breathing output (`led_pin_number = 3` in `Fader2.py`). |
+| **LED Cathode (`-`, shorter leg)** | **GND** | Common ground. |
+
+> **Important:** Always connect the sensor's `VCC` to **3V3**, not `5V`. ESP32-C GPIO pins are not 5V-tolerant and can be damaged by higher input voltages.
+
+## Project Structure
+
+* **`main.py`:** Main control loop handling light detection, active blink duration limits, and deep-sleep power management.
+* **`LightSenst2.py`:** Configures `GPIO 4` with `ADC.ATTN_11DB` (0–3.6V range) and returns `True` when ambient light is detected (`light_value < 4000`).
+* **`Fader2.py`:** Controls the PWM breathing effect on `GPIO 3` at 1000 Hz.
+* **`boot.py`:** Standard MicroPython boot initialization script.
+
+## Configuration
+
+Adjust the behavior at the top of `main.py`:
+
+```python
+DEBUG = True        # Set to False to enable actual hardware deep sleep
+HOURS_SLEEP = 0.1   # Duration (in hours) to stay in deep sleep
+HOURS_BLINK = 0.5   # Maximum continuous runtime (in hours) before sleeping
+```
+
+### Adjusting Light Sensitivity
+Most LDR modules output a lower voltage in bright light and a higher voltage (approaching `4095`) in the dark. 
+* If the LED stays on in bright light, lower the threshold in `LightSenst2.py` (e.g., `light_value < 3000`).
+* If your specific module outputs *high* voltage in bright light, invert the comparison to `light_value > 1000`.
+
+## Deployment
+
+1. Flash MicroPython onto your ESP32-C board.
+2. Upload `boot.py`, `Fader2.py`, `LightSenst2.py`, and `main.py` to the root directory of the board (using Thonny, `mpremote`, or `ampy`).
+3. Set `DEBUG = False` in `main.py` once testing is complete so `machine.deepsleep()` engages automatically.
+
+## Power & Battery Life Notes
+
+* **Deep Sleep Current:** An ESP32-C3 or ESP32-C6 typically draws **~15 µA – 45 µA** in deep sleep (depending on the onboard voltage regulator and USB-to-serial chip).
+* **Sensor Standby Draw:** Because the LDR module's `VCC` is wired directly to `3V3`, its onboard voltage divider continuously draws roughly **0.1 mA – 0.3 mA** even during deep sleep.
+* **Estimated Runtime:** On a standard **1000 mAh LiPo battery**, expect roughly **2 to 4 weeks** of standby/nighttime operation with continuous sensor power, or **several months** if you rewire the module's `VCC` to a spare GPIO pin and power it down before calling `machine.deepsleep()`.
+
+## Troubleshooting
+
+* **Board doesn't wake up or throws a `TypeError` on sleep:** Ensure `machine.deepsleep()` receives an integer rather than a float (e.g., `machine.deepsleep(int(HOURS_SLEEP * HOUR * 1000))`).
+* **LED never turns on in the dark:** Verify that `GPIO 4` is connected to the module's **`AO` (Analog Out)** pin rather than `DO`, and check that the LED's longer leg (`+`) goes to `GPIO 3`.
+* **Cannot interrupt code in Thonny/REPL:** When `DEBUG = False`, the board immediately enters deep sleep and drops its USB serial connection. Set `DEBUG = True` while developing, or hold the board's **BOOT** button while pressing **RESET** to force bootloader mode.
+
