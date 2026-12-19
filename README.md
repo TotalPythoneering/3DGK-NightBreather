@@ -1,5 +1,5 @@
 # 3DGK-NightBreather
-Circuit, Code, &amp; 3D Prints ... [here's ours](https://youtu.be/LrGBiATdNQg).
+[Circuit](https://youtu.be/LrGBiATdNQg), [Code](https://github.com/TotalPythoneering/3DGK-NightBreather/blob/main/ESP-NightBreatherLoPwr/LightSenst2.py), &amp; [3D Prints](https://www.thingiverse.com/make:1272514).
 
 ![Crumb Testing](./_images/Build01.png)
 
