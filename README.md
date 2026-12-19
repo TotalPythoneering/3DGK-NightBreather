@@ -86,3 +86,15 @@ Most LDR modules output a lower voltage in bright light and a higher voltage (ap
 * **LED never turns on in the dark:** Verify that `GPIO 4` is connected to the module's **`AO` (Analog Out)** pin rather than `DO`, and check that the LED's longer leg (`+`) goes to `GPIO 3`.
 * **Cannot interrupt code in Thonny/REPL:** When `DEBUG = False`, the board immediately enters deep sleep and drops its USB serial connection. Set `DEBUG = True` while developing, or hold the board's **BOOT** button while pressing **RESET** to force bootloader mode.
 
+## NOTES
+Using the LDR module's Digital Output (DO) pin lets the ESP32-C3 stay in deep sleep indefinitely during daylight and wake up the exact instant it gets dark—without needing ADC polling or waking up every 6 minutes just to check the light.
+
+### Important ESP32-C3 Hardware Note for DO Deep-Sleep Wake
+
+• Use an RTC-capable GPIO (GPIO 0 through GPIO 5): On the ESP32-C3, only GPIO 0–5 can wake the chip from deep sleep (esp32.wake_on_ext0 / esp32.wake_on_ext1). GPIO 4 works great.
+
+• Keep VCC on 3.3V (no GPIO power switching): Because the LM393 comparator on the LDR module must stay powered during sleep to watch for darkness and trigger DO, wire the module's VCC directly to 3.3V (LDR_POWER_PIN = None). (Tip: If you want extra battery savings, desoldering or covering the module's power LED cuts its idle draw by ~80%.)
+
+• DO Polarity: Standard 4-pin LDR modules output LOW (0) when light is above the potentiometer threshold and HIGH (1) when it gets dark—so waking on esp32.WAKEUP_ANY_HIGH triggers immediately at dusk.
+
+
