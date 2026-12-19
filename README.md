@@ -1,4 +1,4 @@
-# 3D Geekery (3DGK): Ye Olde Night Breathers
+# 🤖3D Geekery (3DGK): Ye Olde Night Breathers
 
 Sharing a fun 'lille ditty we cobbled together in stages. First with a twist (dead bug,) next 'polling' a module to mange power (common LDR,) then with a 'wake on light' feature for a tad more power savings.
 
@@ -24,21 +24,48 @@ You can [learn MicroPython here](https://www.manning.com/livevideo/python-1000-m
 
 ![Crumb Testing](./_images/Build01.png)
 
-# ESP-NightBreather1
 
-The one to use when you've created a "dead bug" circuit. Mine was a common photo-resistor + 10K limiter.
+# 🤖ESP-NightBreather1
 
-# ESP-NightBreather2
+The one to use when you've created a "dead bug" circuit. Mine was a common photo-resistor + 10K limiter. Note that not all photoresistors are the same - even the common ones segregate around 3 resistive values:
+
+## COTS Photoresistor Resistance Reference
+
+For commercial off-the-shelf (COTS) cadmium sulfide (CdS) photoresistors, the observed resistance at a standardized light intensity of **10 lux** typically ranges from **2 kΩ to 200 kΩ**, depending on the specific part number, and varies by **±30% to ±50%** between individual units of the exact same model.
+
+Because COTS photoresistors have wide manufacturing tolerances and no standardized naming across all vendors, manufacturers bin them by their resistance range under a standard 10 lux test light (typically a 2856 K tungsten source after pre-conditioning).
+
+### Standard Models at 10 Lux
+
+The most common photoresistors belong to the **GL55xx** (5 mm) series. Even under identical 10 lux lighting, two resistors from the same batch can sit at opposite ends of their rated min/max window:
+
+| Model Series | Light Resistance (at 10 Lux) | Dark Resistance (0 Lux, Min) | Gamma (γ 100/10) |
+| :--- | :--- | :--- | :--- |
+| **GL5506 / PGM5506** | 2 kΩ – 6 kΩ | 0.15 MΩ | 0.6 |
+| **GL5516** | 5 kΩ – 10 kΩ | 0.5 MΩ | 0.5 |
+| **GL5528** | 10 kΩ – 20 kΩ | 1.0 MΩ | 0.6 |
+| **GL5537-1** | 20 kΩ – 30 kΩ | 2.0 MΩ | 0.6 |
+| **GL5537-2** | 30 kΩ – 50 kΩ | 3.0 MΩ | 0.7 |
+| **GL5539** | 50 kΩ – 100 kΩ | 5.0 MΩ | 0.8 |
+| **GL5549** | 100 kΩ – 200 kΩ | 10.0 MΩ | 0.9 |
+| **VT90N2** | 12 kΩ – 36 kΩ (24 kΩ typ.) | 0.5 MΩ | — |
+| **PDV-P9006** | 80 kΩ – 200 kΩ | 5.0 MΩ | — |
+
+
+# 🤖ESP-NightBreather2
 
 Using just about any common 3 or 4 wire LDR Module. Sleep / poll sensor edition.
 
 A low-power MicroPython project for the **ESP32-C** series (such as ESP32-C3 or ESP32-C6) that creates a breathing LED nightlight. It uses a photoresistor (LDR) module to detect ambient light, fades an LED only when dark, and enters deep sleep during daytime or after a set runtime to save battery power.
 
-# ESP-NightBreather3
+
+# 🤖ESP-NightBreather3
 
 Dual configs that LDR's pin for "wake-on light" 'Ops. Once again using just about any common 3 / 4 wire LDR Module this base re-uses that LDR's pin to now WAKE the microprocessor, as well.
 
-## Wiring Diagram
+---
+
+# 🤖Wiring Diagram
 
 ```text
   Photoresistor Module                ESP32-C (C3 / C6)
@@ -54,7 +81,7 @@ Dual configs that LDR's pin for "wake-on light" 'Ops. Once again using just abou
                                      └─────────────────┘
 ```
 
-### Pin Connections
+## Pin Connections
 
 | Component Pin | ESP32-C Pin | Code Reference & Function |
 | :--- | :--- | :--- |
@@ -67,7 +94,7 @@ Dual configs that LDR's pin for "wake-on light" 'Ops. Once again using just abou
 
 > **Important:** Always connect the sensor's `VCC` to **3V3**, not `5V`. ESP32-C GPIO pins are not 5V-tolerant and can be damaged by higher input voltages.
 
-## Project Structure
+# 🤖Project Structure
 
 * **`main.py`:** Main control loop handling light detection, active blink duration limits, and deep-sleep power management.
 * **`LightSenst2.py`:** Configures `GPIO 4` with `ADC.ATTN_11DB` (0–3.6V range) and returns `True` when ambient light is detected (`light_value < 4000`).
@@ -101,13 +128,13 @@ Most LDR modules output a lower voltage in bright light and a higher voltage (ap
 * **Sensor Standby Draw:** Because the LDR module's `VCC` is wired directly to `3V3`, its onboard voltage divider continuously draws roughly **0.1 mA – 0.3 mA** even during deep sleep.
 * **Estimated Runtime:** On a standard **1000 mAh LiPo battery**, expect roughly **2 to 4 weeks** of standby/nighttime operation with continuous sensor power, or **several months** if you rewire the module's `VCC` to a spare GPIO pin and power it down before calling `machine.deepsleep()`.
 
-## Troubleshooting
+# 🤖Troubleshooting
 
 * **Board doesn't wake up or throws a `TypeError` on sleep:** Ensure `machine.deepsleep()` receives an integer rather than a float (e.g., `machine.deepsleep(int(HOURS_SLEEP * HOUR * 1000))`).
 * **LED never turns on in the dark:** Verify that `GPIO 4` is connected to the module's **`AO` (Analog Out)** pin rather than `DO`, and check that the LED's longer leg (`+`) goes to `GPIO 3`.
 * **Cannot interrupt code in Thonny/REPL:** When `DEBUG = False`, the board immediately enters deep sleep and drops its USB serial connection. Set `DEBUG = True` while developing, or hold the board's **BOOT** button while pressing **RESET** to force bootloader mode.
 
-## NOTES
+# 🤖NOTES
 Using the LDR module's Digital Output (DO) pin lets the ESP32-C3 stay in deep sleep indefinitely during daylight and wake up the exact instant it gets dark—without needing ADC polling or waking up every 6 minutes just to check the light.
 
 ### Important ESP32-C3 Hardware Note for DO Deep-Sleep Wake
