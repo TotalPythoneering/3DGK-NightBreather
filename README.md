@@ -15,6 +15,8 @@
 
 You can [learn MicroPython here](https://www.manning.com/livevideo/python-1000-micropython-for-everyone).
 
+--- We're also on [Rumble.com](https://rumble.com/shorts/v7k6k2m) ... of course! 👀
+
 ![Crumb Testing](./_images/Build01.png)
 
 # ESP-NightBreather1
