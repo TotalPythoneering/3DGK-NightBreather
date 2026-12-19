@@ -65,11 +65,11 @@ This project dual manages that LDR's pin for "wake-on darkness" 'Ops. Once again
 
 # 💥Caveats
 
-* **Different sleep on classic ESP32s** On chips like the original ESP32, S2, and S3, calling ```wake_on_gpio()``` will configure a pin to wake from ```machine.lightsleep()```, not ```machine.deepsleep()```. Those chips require EXT0 or EXT1 hardware to wake from deep sleep.
+* **Different sleep on classic ESP32s:** On chips like the original ESP32, S2, and S3, calling ```wake_on_gpio()``` will configure a pin to wake from ```machine.lightsleep()```, not ```machine.deepsleep()```. Those chips require EXT0 or EXT1 hardware to wake from deep sleep.
 
-* **Firmware versions matter** ```wake_on_gpio()``` was added to MicroPython relatively recently (around v1.21–v1.23) to support RISC-V chips like the C3 and to expose light-sleep GPIO wakeups on Xtensa chips. Older firmware builds won't have it at all.
+* **Firmware versions matter:** That ```wake_on_gpio()``` was added to MicroPython relatively recently ([around v1.21–v1.23](https://github.com/TotalPythoneering/3DGK-NightBreather/blob/54aaa461fb98c78705e5a9c5d4f7b9820de0eb7e/ESP-NightBreather3/main.py#L49)) to support RISC-V chips like the C3 and to expose light-sleep GPIO wake-ups on Xtensa chips. Older firmware builds won't have it at all.
 
-* **Cross-chip pattern** If you are writing code meant to run across different ESP32 variants, check for the attribute dynamically with ```hasattr(esp32, "wake_on_ext1")``` vs. ```hasattr(esp32, "wake_on_gpio")```.
+* **Cross-chip pattern:** If you are writing code meant to run across different ESP32 variants, check for the attribute dynamically with ```hasattr(esp32, "wake_on_ext1")``` vs. ```hasattr(esp32, "wake_on_gpio")```.
 
 ---
 
