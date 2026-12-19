@@ -14,8 +14,7 @@ HOURS_SLEEP = 0.1
 HOURS_BLINK = 0.5
 
 HOUR = 60 * 60 # seconds in an hour
-ZSLEEP = int(HOURS_SLEEP * HOUR * 1000)
-
+ZSLEEP = int(round(float(HOURS_SLEEP * HOUR) * 1000))
 times = 0
 sec_faded = 0
 go_dark()
