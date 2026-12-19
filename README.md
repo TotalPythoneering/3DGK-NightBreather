@@ -1,14 +1,4 @@
 # 3DGK-NightBreather
-[Circuit](https://youtu.be/LrGBiATdNQg), [Code](https://github.com/TotalPythoneering/3DGK-NightBreather/blob/main/ESP-NightBreatherLoPwr/LightSenst2.py), &amp; [3D Prints](https://www.thingiverse.com/make:1272514).
-
-You can [learn MicroPython here](https://www.manning.com/livevideo/python-1000-micropython-for-everyone).
-
-![Crumb Testing](./_images/Build01.png)
-
-# ESP-NightBreatherLoPwr
-
-A low-power MicroPython project for the **ESP32-C** series (such as ESP32-C3 or ESP32-C6) that creates a breathing LED nightlight. It uses a photoresistor (LDR) module to detect ambient light, fades an LED only when dark, and enters deep sleep during daytime or after a set runtime to save battery power.
-
 ## Hardware Requirements
 
 * **Microcontroller:** ESP32-C board (e.g., ESP32-C3 SuperMini, ESP32-C6 DevKit) running MicroPython
@@ -18,6 +8,29 @@ A low-power MicroPython project for the **ESP32-C** series (such as ESP32-C3 or 
 * **Wiring:** Jumper wires / breadboard
 
 ![LDR Module](./_images/COTS_LDR_Module.png)
+
+## Value-Adds
+
+[Circuit](https://youtu.be/LrGBiATdNQg), [Code](https://github.com/TotalPythoneering/3DGK-NightBreather/blob/main/ESP-NightBreatherLoPwr/LightSenst2.py), &amp; [3D Prints](https://www.thingiverse.com/make:1272514).
+
+You can [learn MicroPython here](https://www.manning.com/livevideo/python-1000-micropython-for-everyone).
+
+![Crumb Testing](./_images/Build01.png)
+
+# ESP-NightBreather
+
+The one to use when you've created a "dead bug" circuit. Mine was a common photo-resistor + 10K limiter.
+
+# ESP-NightBreatherLoPwr
+
+Using just about any common 3 or 4 wire LDR Module; dual configs the LDR's pin for wake-on light. 
+
+A low-power MicroPython project for the **ESP32-C** series (such as ESP32-C3 or ESP32-C6) that creates a breathing LED nightlight. It uses a photoresistor (LDR) module to detect ambient light, fades an LED only when dark, and enters deep sleep during daytime or after a set runtime to save battery power.
+
+# ESP-NightBreather3
+
+Using that D0 pin on just about any common 4 wire LDR Module (shown above.)
+
 
 ## Wiring Diagram
 
