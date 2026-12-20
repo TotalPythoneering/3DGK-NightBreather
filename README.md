@@ -21,6 +21,8 @@ Sharing a fun 'lille ditty we cobbled together in stages. First with a twist (de
 
 ![LDR Module](./_images/COTS_LDR_Module.png)
 
+> **Important:** Always connect the sensor's `VCC` to **3V3**, not `5V`. ESP32-C GPIO pins are not 5V-tolerant and can be damaged by higher input voltages.
+
 ## Value-Adds
 
 * [Video](https://youtu.be/LrGBiATdNQg)
@@ -95,6 +97,12 @@ The next project can use just about any common 3 or 4 wire LDR Module.
 
 The approach is to sleep, then poll our LDR Module.
 
+
+## Adjusting Light Sensitivity [AO]
+Most LDR Modules output a lower voltage in bright light and a higher voltage (approaching `4095`) in the dark. 
+* If the LED stays on in bright light, lower the threshold in `LightSenst2.py` (e.g., `light_value < 3000`).
+* If your specific module outputs *high* voltage in bright light, invert the comparison to `light_value > 1000`.
+
 ## 💥Caveats
 
 * Be sure to select the proper pin on the LDR Module - We used DO.
@@ -128,13 +136,6 @@ The approach is to sleep, then poll our LDR Module.
 * **Cross-chip pattern:** If you are writing code meant to run across different ESP32 variants, check for the attribute dynamically with ```hasattr(esp32, "wake_on_ext1")``` vs. ```hasattr(esp32, "wake_on_gpio")```.
 
 ---
-
-> **Important:** Always connect the sensor's `VCC` to **3V3**, not `5V`. ESP32-C GPIO pins are not 5V-tolerant and can be damaged by higher input voltages.
-
-### Adjusting Light Sensitivity
-Most LDR Modules output a lower voltage in bright light and a higher voltage (approaching `4095`) in the dark. 
-* If the LED stays on in bright light, lower the threshold in `LightSenst2.py` (e.g., `light_value < 3000`).
-* If your specific module outputs *high* voltage in bright light, invert the comparison to `light_value > 1000`.
 
 ## Deployment
 1. Flash MicroPython onto your ESP32-C board.
