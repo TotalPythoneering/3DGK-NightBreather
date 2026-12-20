@@ -139,5 +139,6 @@ Most LDR Modules output a lower voltage in bright light and a higher voltage (ap
 
 ## Deployment
 1. Flash MicroPython onto your ESP32-C board.
-2. Upload `boot.py`, `Fader2.py`, `LightSenst2.py`, and `main.py` to the root directory of the board (using Thonny, `mpremote`, or `ampy`).
+2. Copy the code under either folder into the root directory of the board using Thonny, `mpremote`, `ampy`, (et. al.)
 3. Set `DEBUG = False` in `main.py` once testing is complete so `machine.deepsleep()` engages automatically.
+4. Adjust [timings in `main.py`](https://github.com/TotalPythoneering/3DGK-NightBreather/blob/45072d1390dd498b9fcabc49ec89c861fa24eca8/ESP-NightBreather3/main.py#L12) as desired.
