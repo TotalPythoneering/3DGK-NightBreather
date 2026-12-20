@@ -1,4 +1,4 @@
-# 🤖3D Geekery (3DGK): Ye Olde Night Breathers
+# 🤖3D Geekery (3DGK): Night Breathers
 
 Sharing a fun 'lille ditty we cobbled together in stages. First with a twist (dead bug,) next 'polling' a module to mange power (common LDR,) then with a 'wake on night' feature for a tad more power savings.
 
@@ -87,8 +87,8 @@ The next project can use just about any common 3 or 4 wire LDR Module.
  │                    │              │                 │
  │   VCC (+) ─────────┼──────────────┼──  3V3 (3.3V)   │
  │   GND (-) ─────────┼──────────────┼──► GND          │
- │   AO / S  ─────────┼──────────────┼──► GPIO 4       │
- │   DO (Unused)      │              │                 │
+ │   AO      ─────────┼──────────────┼──► GPIO 4       │
+ │   DO  (Unused)     │              │                 │
  └────────────────────┘              │                 │
                                      │    GPIO 3 ──────┼──► [220Ω - 330Ω] ──► LED (+)
                                      │    GND ─────────┼────────────────────► LED (-)
@@ -118,7 +118,7 @@ Most LDR Modules output a lower voltage in bright light and a higher voltage (ap
  │   VCC (+) ─────────┼──────────────┼──  3V3 (3.3V)   │
  │   GND (-) ─────────┼──────────────┼──► GND          │
  │   AO  (Unused)     |              |                 │
- │   DO / S  ─────────┼──────────────┼──► GPIO 4       │
+ │   DO      ─────────┼──────────────┼──► GPIO 4       │
  └────────────────────┘              │                 │
                                      │    GPIO 3 ──────┼──► [220Ω - 330Ω] ──► LED (+)
                                      │    GND ─────────┼────────────────────► LED (-)
