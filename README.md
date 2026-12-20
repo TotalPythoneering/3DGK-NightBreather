@@ -7,7 +7,7 @@ Sharing a fun 'lille ditty we cobbled together in stages. First with a twist (de
 
 ✅ The above resistance varies so much that the potentiometer add-on of an LDR Module makes sense for on-board and in-field tuning.
 
-✅ Note that LDR Modules offer either AO (analog out,) DO (digittal out,) or both. 
+✅ Note that LDR Modules offer either AO (analog out,) DO (digital out,) or both. 
 
 ✅ MicroPython's "pin wake" feature is awesome, yet [unevenly supported](https://github.com/TotalPythoneering/3DGK-NightBreather/blob/dd98821fb05fba3fd43dcce6c02aed871484c5d9/ESP-NightBreather3/main.py#L37).
 
@@ -40,7 +40,21 @@ Sharing a fun 'lille ditty we cobbled together in stages. First with a twist (de
 
 The code base in this folder is one to use when we've created a "dead bug" circuit. Mine was a common photo-resistor + 10K limiter. 
 
-Note that not all photoresistors are the same - even the common ones segregate around 3 resistive values:
+```text
+  Dead Bug                           ESP32-C (C3 / C6)
+ ┌────────────────────┐              ┌─────────────────┐
+ │                    │              │                 │
+ │   VCC (+) ─────────┼──────────────┼──  3V3 (3.3V)   │
+ │   GND (-) ─────────┼──────────────┼──► GPIO 4       │
+ │                    │              │                 │
+ │                    │              │                 │
+ └────────────────────┘              │                 │
+                                     │    GPIO 3 ──────┼──► [220Ω - 330Ω] ──► LED (+)
+                                     │    GND ─────────┼────────────────────► LED (-)
+                                     └─────────────────┘
+```
+
+Note that not all photoresistors are the same - even the common ones segregate around 3 resistive values.
 
 ## 💥Caveats
 
@@ -63,7 +77,23 @@ Note that not all photoresistors are the same - even the common ones segregate a
 
 # 🤖ESP-NightBreather2
 
-The next project can use just about any common 3 or 4 wire LDR Module. The approach is to sleep, then poll our LDR Module.
+The next project can use just about any common 3 or 4 wire LDR Module. 
+
+```text
+  Photoresistor                       ESP32-C (C3 / C6)
+ ┌────────────────────┐              ┌─────────────────┐
+ │                    │              │                 │
+ │   VCC (+) ─────────┼──────────────┼──  3V3 (3.3V)   │
+ │   GND (-) ─────────┼──────────────┼──► GND          │
+ │   AO / S  ─────────┼──────────────┼──► GPIO 4       │
+ │   DO (Unused)      │              │                 │
+ └────────────────────┘              │                 │
+                                     │    GPIO 3 ──────┼──► [220Ω - 330Ω] ──► LED (+)
+                                     │    GND ─────────┼────────────────────► LED (-)
+                                     └─────────────────┘
+```
+
+The approach is to sleep, then poll our LDR Module.
 
 ## 💥Caveats
 
@@ -71,7 +101,23 @@ The next project can use just about any common 3 or 4 wire LDR Module. The appro
 
 # 🤖ESP-NightBreather3
 
-This project dual manages that LDR's pin for "wake-on darkness" 'feature. The code in the folder also re-uses that LDR's pin to now WAKE the microprocessor, if supported, as well.
+* This project dual manages that LDR's pin for "wake-on darkness" 'feature. 
+
+```text
+  Photoresistor Module                ESP32-C (C3 / C6)
+ ┌────────────────────┐              ┌─────────────────┐
+ │                    │              │                 │
+ │   VCC (+) ─────────┼──────────────┼──  3V3 (3.3V)   │
+ │   GND (-) ─────────┼──────────────┼──► GND          │
+ │   AO  (Unused)     |              |                 │
+ │   DO / S  ─────────┼──────────────┼──► GPIO 4       │
+ └────────────────────┘              │                 │
+                                     │    GPIO 3 ──────┼──► [220Ω - 330Ω] ──► LED (+)
+                                     │    GND ─────────┼────────────────────► LED (-)
+                                     └─────────────────┘
+```
+
+* The code in the folder also re-uses that LDR's pin to now WAKE the microprocessor, if supported, as well.
 
 ## 💥Caveats
 
@@ -82,36 +128,6 @@ This project dual manages that LDR's pin for "wake-on darkness" 'feature. The co
 * **Cross-chip pattern:** If you are writing code meant to run across different ESP32 variants, check for the attribute dynamically with ```hasattr(esp32, "wake_on_ext1")``` vs. ```hasattr(esp32, "wake_on_gpio")```.
 
 ---
-
-# 🤖Wiring Diagrams
-
-```text
-  Photoresistor Module                ESP32-C (C3 / C6)
- ┌────────────────────┐              ┌─────────────────┐
- │                    │              │                 │
- │   VCC (+) ─────────┼──────────────┼──► 3V3 (3.3V)   │
- │   GND (-) ─────────┼──────────────┼──► GND          │
- │   AO  (Unused)     |              |                 │
- │   DO / S  ─────────┼──────────────┼──► GPIO 4       │
- └────────────────────┘              │                 │
-                                     │    GPIO 3 ──────┼──► [220Ω - 330Ω] ──► LED (+)
-                                     │    GND ─────────┼────────────────────► LED (-)
-                                     └─────────────────┘
-```
-
-```text
-  Photoresistor Module                ESP32-C (C3 / C6)
- ┌────────────────────┐              ┌─────────────────┐
- │                    │              │                 │
- │   VCC (+) ─────────┼──────────────┼──► 3V3 (3.3V)   │
- │   GND (-) ─────────┼──────────────┼──► GND          │
- │   AO / S  ─────────┼──────────────┼──► GPIO 4       │
- │   DO (Unused)      │              │                 │
- └────────────────────┘              │                 │
-                                     │    GPIO 3 ──────┼──► [220Ω - 330Ω] ──► LED (+)
-                                     │    GND ─────────┼────────────────────► LED (-)
-                                     └─────────────────┘
-```
 
 > **Important:** Always connect the sensor's `VCC` to **3V3**, not `5V`. ESP32-C GPIO pins are not 5V-tolerant and can be damaged by higher input voltages.
 
